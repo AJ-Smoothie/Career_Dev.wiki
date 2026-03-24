@@ -1,6 +1,7 @@
-Beans baby!
+You're welcome future you!
 
 ```cpp
+
 #include <iostream>
 #include "random.h"
 #include <utility>  // for std::pair
@@ -43,6 +44,9 @@ struct Monster
   randomType health {};
 };
 
+
+// We also need to tell our operator overload here that we are using a template. So let's provide 
+// it with the full type as well, which is Monster<type here>
 template <typename randomType>
 std::ostream& operator<<(std::ostream& out, Monster<randomType>& monster)
 {
@@ -58,11 +62,13 @@ std::ostream& operator<<(std::ostream& out, Monster<randomType>& monster)
 
 int main()
 {
-  
+  // Remember, you need to use the full type. Since struct monster is a template, you must provide the full type.
+  // We even need to do that when we are accessing the enum. So that's Monster<type here>
   Monster<std::string> m {Monster<std::string>::MonsterType::orc, "Charlie the Great!", "sickly"};
 
   Monster<int> n;
 
+  // Remember to use that full type yo!
   n.monster = Monster<int>::MonsterType::giant_spider;
   n.name = "Blackwater (British accent)";
   n.health = 455;
